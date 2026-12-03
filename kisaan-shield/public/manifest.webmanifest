@@ -1,0 +1,18 @@
+{
+  "name": "KISAAN SHIELD",
+  "short_name": "Kisaan Shield",
+  "description": "Multilingual Agricultural Technology Platform connecting farmers, crop knowledge, markets, AI assistance, and smart field monitoring.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf9f5",
+  "theme_color": "#15803d",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

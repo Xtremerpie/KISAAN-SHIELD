@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', system-ui, sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    line-height: 1.55;
+  }
+
+  :focus-visible {
+    outline: 3px solid #16a34a;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .ks-card {
+    @apply rounded-2xl border border-stone-200/90 bg-white shadow-sm dark:border-emerald-950/80 dark:bg-[#131d17];
+  }
+
+  .ks-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-700 px-5 py-3 text-base font-semibold text-white shadow-sm transition-colors hover:bg-brand-800 active:bg-brand-900 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-brand-600 dark:hover:bg-brand-500;
+  }
+
+  .ks-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-stone-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-emerald-900 dark:bg-[#18261e] dark:text-slate-100 dark:hover:bg-[#1f3127];
+  }
+
+  .ks-input {
+    @apply w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-500/20 dark:border-emerald-900 dark:bg-[#0f1712] dark:text-slate-100 dark:placeholder:text-slate-500;
+  }
+
+  .ks-badge-demo {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-900 dark:border-amber-700/60 dark:bg-amber-950/60 dark:text-amber-200;
+  }
+}
