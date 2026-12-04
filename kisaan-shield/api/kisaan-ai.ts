@@ -314,7 +314,7 @@ STRICT SAFETY & GROUNDING RULES:
 RETRIEVED SOURCES (${nowIso}):
 ${retrievedFacts.length > 0 ? retrievedFacts.join('\n') : 'No live external records retrieved for this general query. Provide clearly labelled general agricultural guidance only.'}`;
 
-  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+  const model = (process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite').replace(/^models\//, '');
   const contents = [
     ...history.map((m) => ({
       role: m.role === 'assistant' ? 'model' : 'user',
