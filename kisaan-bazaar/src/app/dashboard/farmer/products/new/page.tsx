@@ -47,13 +47,13 @@ export default function NewProductPage() {
   const [storageConditions, setStorageConditions] = useState('');
 
   // Quantity & Pricing
-  const [availableQty, setAvailableQty] = useState('25');
+  const [availableQty, setAvailableQty] = useState('');
   const [unit, setUnit] = useState<ProductUnit>('quintal');
-  const [pricePerUnit, setPricePerUnit] = useState('2500');
+  const [pricePerUnit, setPricePerUnit] = useState('');
   const [minOrderQty, setMinOrderQty] = useState('1');
   const [maxOrderQty, setMaxOrderQty] = useState('');
   const [pricingMode, setPricingMode] = useState<PricingMode>('fixed');
-  const [bulkAvailable, setBulkAvailable] = useState(true);
+  const [bulkAvailable, setBulkAvailable] = useState(false);
 
   // Location (Private address never requested/exposed)
   const [state, setState] = useState(user?.state ?? INDIAN_STATES[0].state);
@@ -135,8 +135,12 @@ export default function NewProductPage() {
       setError('Product Name, Crop Type, and Description are required.');
       return;
     }
-    if (Number(availableQty) <= 0 || Number(pricePerUnit) <= 0) {
-      setError('Available Quantity and Price per Unit must be greater than zero.');
+    if (!Number.isFinite(Number(availableQty)) || Number(availableQty) <= 0 || !Number.isFinite(Number(pricePerUnit)) || Number(pricePerUnit) <= 0) {
+      setError('Enter a valid quantity and a price greater than zero.');
+      return;
+    }
+    if (maxOrderQty && Number(maxOrderQty) < Number(minOrderQty)) {
+      setError('Maximum order quantity cannot be lower than minimum order quantity.');
       return;
     }
     if (organicStatus === 'certified_with_evidence' && !organicEvidenceUrl.trim()) {
@@ -151,6 +155,7 @@ export default function NewProductPage() {
     }
 
     setSaving(true);
+    let createdProductId: string | null = null;
     try {
       const slugBase = `${title}-${district}-${Date.now()}`
         .toLowerCase()
@@ -196,12 +201,14 @@ export default function NewProductPage() {
         .single();
 
       if (prodErr || !prod) throw prodErr ?? new Error('Failed to create product');
+      createdProductId = prod.id;
 
-      await supabase.from('product_inventory').insert({
+      const { error: inventoryError } = await supabase.from('product_inventory').upsert({
         product_id: prod.id,
         available_qty: Number(availableQty),
         reserved_qty: 0,
-      });
+      }, { onConflict: 'product_id' });
+      if (inventoryError) throw new Error(`Product was created, but stock could not be saved: ${inventoryError.message}`);
 
       // Upload compressed images to Supabase Storage bucket `product-images`
       for (let i = 0; i < images.length; i++) {
@@ -209,19 +216,22 @@ export default function NewProductPage() {
         if (!img.file) continue;
         const path = `${user.id}/${prod.id}/${i}-${img.file.name}`;
         const { error: upErr } = await supabase.storage.from('product-images').upload(path, img.file);
-        if (!upErr) {
-          const { data: urlData } = supabase.storage.from('product-images').getPublicUrl(path);
-          await supabase.from('product_images').insert({
-            product_id: prod.id,
-            image_url: urlData.publicUrl,
-            display_order: i,
-            is_cover: img.isCover,
-          });
-        }
+        if (upErr) throw new Error(`Photo upload failed: ${upErr.message}. Check the product-images storage bucket and its policies.`);
+        const { data: urlData } = supabase.storage.from('product-images').getPublicUrl(path);
+        const { error: imageRowError } = await supabase.from('product_images').insert({
+          product_id: prod.id,
+          image_url: urlData.publicUrl,
+          display_order: i,
+          is_cover: img.isCover,
+        });
+        if (imageRowError) throw new Error(`Photo details could not be saved: ${imageRowError.message}`);
       }
 
       router.push('/dashboard/farmer');
     } catch (err) {
+      if (createdProductId) {
+        await supabase.from('products').delete().eq('id', createdProductId);
+      }
       setError(err instanceof Error ? err.message : 'Failed to save product.');
     } finally {
       setSaving(false);
