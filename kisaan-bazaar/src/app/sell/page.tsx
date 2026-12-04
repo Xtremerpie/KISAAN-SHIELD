@@ -62,16 +62,36 @@ export default function SellPage() {
     e.preventDefault();
     const supabase = createClient();
     if (!supabase || !isSupabaseConfigured) {
-      setError('Supabase must be configured to persist seller onboarding.');
+      setError('Supabase is not configured. Check NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in the KISAAN BAZAAR Vercel project.');
+      return;
+    }
+    if (!businessName.trim()) {
+      setError('Please enter your farmer or farm business name.');
       return;
     }
     setSaving(true);
     setError(null);
     try {
-      await supabase.from('user_roles').upsert(
+      const { error: profileError } = await supabase.from('profiles').upsert(
+        {
+          id: user.id,
+          full_name: user.fullName || businessName.trim(),
+          email: user.email ?? null,
+          state,
+          district,
+          village_city: villageCity.trim() || null,
+          preferred_language: user.preferredLanguage,
+        },
+        { onConflict: 'id' }
+      );
+      if (profileError) throw new Error(`Profile setup failed: ${profileError.message}`);
+
+      const { error: roleError } = await supabase.from('user_roles').upsert(
         { user_id: user.id, role: 'seller' },
         { onConflict: 'user_id,role' }
       );
+      if (roleError) throw new Error(`Seller role setup failed: ${roleError.message}`);
+
       const { error: spErr } = await supabase.from('seller_profiles').upsert(
         {
           user_id: user.id,
@@ -89,11 +109,11 @@ export default function SellPage() {
         },
         { onConflict: 'user_id' }
       );
-      if (spErr) throw spErr;
+      if (spErr) throw new Error(`Seller profile save failed: ${spErr.message}`);
       await refreshUser();
       router.push('/dashboard/farmer/products/new');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to save seller profile.');
+      setError(err instanceof Error ? err.message : 'Unable to save seller profile. Please check your connection and try again.');
     } finally {
       setSaving(false);
     }
