@@ -349,9 +349,44 @@ ${retrievedFacts.length > 0 ? retrievedFacts.join('\n') : 'No live external reco
     }
 
     if (!geminiResponse.ok) {
+      const providerError = (await geminiResponse.json().catch(() => null)) as
+        | { error?: { message?: string; status?: string } }
+        | null;
+      const providerMessage = providerError?.error?.message || 'Google Gemini rejected the request.';
+      console.error('[kisaan-ai] Gemini request failed', {
+        status: geminiResponse.status,
+        providerStatus: providerError?.error?.status || 'UNKNOWN',
+        message: providerMessage.slice(0, 500),
+        model,
+      });
+
+      if (geminiResponse.status === 429) {
+        return res.status(429).json({
+          error: 'Gemini quota/rate limit reached. Please wait and try again.',
+          code: 'UPSTREAM_RATE_LIMIT',
+        });
+      }
+
+      if (geminiResponse.status === 400 || geminiResponse.status === 401 || geminiResponse.status === 403) {
+        return res.status(502).json({
+          error: 'Gemini rejected the API key or request. Check that the key is valid, the Generative Language API is enabled, and the key has no blocking API restrictions.',
+          code: 'GEMINI_KEY_OR_REQUEST_REJECTED',
+          diagnostic: providerMessage.slice(0, 240),
+        });
+      }
+
+      if (geminiResponse.status === 404) {
+        return res.status(502).json({
+          error: 'The configured Gemini model was not found or is unavailable for this API key.',
+          code: 'GEMINI_MODEL_UNAVAILABLE',
+          diagnostic: providerMessage.slice(0, 240),
+        });
+      }
+
       return res.status(502).json({
-        error: 'Gemini AI provider returned an error.',
+        error: 'Gemini provider request failed. Check the server diagnostic and Vercel function logs.',
         code: 'UPSTREAM_ERROR',
+        diagnostic: providerMessage.slice(0, 240),
       });
     }
 
@@ -371,7 +406,8 @@ ${retrievedFacts.length > 0 ? retrievedFacts.join('\n') : 'No live external reco
       citations,
       retrievedLive: citations.length > 0,
     });
-  } catch {
-    return res.status(503).json({ error: 'Unable to reach Gemini AI service.' });
+  } catch (error) {
+    console.error('[kisaan-ai] Gemini network/processing error', error instanceof Error ? error.message : 'Unknown error');
+    return res.status(503).json({ error: 'Unable to reach Gemini AI service. Check Vercel function logs for the server-side diagnostic.' });
   }
 }
