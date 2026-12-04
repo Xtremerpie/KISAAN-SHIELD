@@ -7,12 +7,12 @@ CREATE EXTENSION IF NOT EXISTS pgcrypto;
 -- Recreate the admin helper so this repair can also run after a partially
 -- applied initial migration.
 CREATE OR REPLACE FUNCTION public.kb_is_admin(check_uid UUID)
-RETURNS BOOLEAN AS $
-  SELECT EXISTS (
-    SELECT 1 FROM public.user_roles
-    WHERE user_id = check_uid AND role = 'admin'
-  );
-$ LANGUAGE sql SECURITY DEFINER STABLE;
+RETURNS BOOLEAN
+LANGUAGE sql
+SECURITY DEFINER
+STABLE
+SET search_path = public
+AS 'SELECT EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = check_uid AND role = ''admin'')';
 
 -- The main KISAAN SHIELD app may already own a cart_items table. Add the
 -- Bazaar cart relationship without replacing or deleting existing user data.
