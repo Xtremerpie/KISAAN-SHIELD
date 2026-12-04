@@ -12,16 +12,22 @@ const QUICK_PROMPTS: Record<'en' | 'hi' | 'pa', string[]> = {
     "What is today's wheat price in Bathinda?",
     'What is the weather in Ludhiana today?',
     'Which government scheme helps buy farm equipment?',
+    'Explain photosynthesis in simple words.',
+    'What is artificial intelligence?',
   ],
   hi: [
     'बठिंडा में आज गेहूं का भाव क्या है?',
     'आज लुधियाना का मौसम कैसा है?',
     'खेती के औजार खरीदने में कौन सी सरकारी योजना मदद करती है?',
+    'प्रकाश संश्लेषण को आसान भाषा में समझाइए।',
+    'आर्टिफिशियल इंटेलिजेंस क्या है?',
   ],
   pa: [
     'ਬਠਿੰਡਾ ਵਿੱਚ ਅੱਜ ਕਣਕ ਦਾ ਕੀ ਰੇਟ ਹੈ?',
     'ਅੱਜ ਲੁਧਿਆਣਾ ਦਾ ਮੌਸਮ ਕਿਵੇਂ ਹੈ?',
     'ਖੇਤੀ ਸੰਦ ਖਰੀਦਣ ਲਈ ਕਿਹੜੀ ਸਰਕਾਰੀ ਸਕੀਮ ਮਦਦ ਕਰਦੀ ਹੈ?',
+    'ਪੌਦੇ ਆਪਣਾ ਭੋਜਨ ਕਿਵੇਂ ਬਣਾਉਂਦੇ ਹਨ? ਸੌਖੇ ਸ਼ਬਦਾਂ ਵਿੱਚ ਸਮਝਾਓ।',
+    'ਆਰਟੀਫੀਸ਼ੀਅਲ ਇੰਟੈਲੀਜੈਂਸ ਕੀ ਹੈ?'
   ],
 };
 
@@ -102,6 +108,7 @@ export function KisaanAIPage() {
             {t.nav.ai} (Kisaan AI)
           </h1>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{t.ai.subtitle}</p>
+          <p className="mt-2 max-w-2xl text-xs leading-relaxed text-slate-500 dark:text-slate-400">Agriculture is our priority, but you can also ask simple questions about science, school, technology, or everyday topics.</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <button
