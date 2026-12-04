@@ -150,6 +150,28 @@ export function ExhibitionPage() {
         </div>
       </section>
 
+      <section className="space-y-4">
+        <div>
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">A farmer-first digital ecosystem</h2>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">A quick visual introduction for visitors and judges.</p>
+        </div>
+        <div className="grid gap-4 md:grid-cols-3">
+          <article className="ks-card overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=80" alt="Green agricultural fields" loading="lazy" className="h-40 w-full object-cover" />
+            <div className="p-4"><h3 className="font-bold text-slate-900 dark:text-white">Understand the field</h3><p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Crop knowledge, weather context and field-monitoring concepts in one place.</p></div>
+          </article>
+          <article className="ks-card overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?auto=format&fit=crop&w=900&q=80" alt="Farmer working in a crop field" loading="lazy" className="h-40 w-full object-cover" />
+            <div className="p-4"><h3 className="font-bold text-slate-900 dark:text-white">Support better decisions</h3><p className="mt-1 text-sm text-slate-600 dark:text-slate-300">Multilingual guidance, mandi information and government-service discovery.</p></div>
+          </article>
+          <article className="ks-card overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=900&q=80" alt="Agricultural landscape and farming activity" loading="lazy" className="h-40 w-full object-cover" />
+            <div className="p-4"><h3 className="font-bold text-slate-900 dark:text-white">Connect the ecosystem</h3><p className="mt-1 text-sm text-slate-600 dark:text-slate-300">A digital marketplace concept and a pathway to future sensor integration.</p></div>
+          </article>
+        </div>
+        <p className="text-xs text-slate-500 dark:text-slate-400">Illustrative photos are used for presentation; they are not photographs of deployed project hardware or live field installations.</p>
+      </section>
+
       <section className="grid gap-5 md:grid-cols-[1.2fr_0.8fr] print:grid-cols-2">
         <div className="ks-card p-5 sm:p-6">
           <div className="flex items-center gap-2">
