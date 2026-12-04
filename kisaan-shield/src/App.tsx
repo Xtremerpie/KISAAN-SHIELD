@@ -5,6 +5,7 @@ import { AuthProvider } from './contexts/AuthContext';
 import { LanguageProvider } from './contexts/LanguageContext';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { HomePage } from './pages/HomePage';
+import { ExhibitionPage } from './pages/ExhibitionPage';
 
 const MandiConnectPage = lazy(() =>
   import('./pages/MandiConnectPage').then((m) => ({ default: m.MandiConnectPage }))
@@ -64,6 +65,7 @@ export default function App() {
               <Suspense fallback={<RouteLoader />}>
                 <Routes>
                   <Route path="/" element={<HomePage />} />
+                  <Route path="/exhibition" element={<ExhibitionPage />} />
                   <Route path="/mandi-connect" element={<MandiConnectPage />} />
                   <Route path="/crop-knowledge" element={<CropKnowledgePage />} />
                   <Route path="/farm2fork" element={<Farm2ForkPage />} />
