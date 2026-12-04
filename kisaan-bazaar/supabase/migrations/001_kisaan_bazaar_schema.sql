@@ -226,6 +226,12 @@ CREATE TABLE IF NOT EXISTS public.cart_items (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   UNIQUE (cart_id, product_id)
 );
+-- Existing KISAAN SHIELD installations may already have a cart_items table
+-- with a different schema. Add the Bazaar relationship column before RLS
+-- policies reference it; never drop or overwrite existing cart data.
+ALTER TABLE public.cart_items
+  ADD COLUMN IF NOT EXISTS cart_id UUID REFERENCES public.carts(id) ON DELETE CASCADE;
+
 
 -- 11. ORDERS (Checkout Parent) & 12. SELLER ORDERS (1 Sub-Order per Seller)
 CREATE TABLE IF NOT EXISTS public.orders (
