@@ -5,6 +5,7 @@ import {
   Bot,
   Compass,
   Mic,
+  QrCode,
   ShoppingBasket,
   Users,
 } from 'lucide-react';
@@ -79,6 +80,10 @@ export function HomePage() {
               <Link to="/kisaan-ai" className="ks-btn-secondary">
                 <Bot className="h-5 w-5 text-brand-700 dark:text-brand-400" />
                 <span>{t.home.heroExploreAI}</span>
+              </Link>
+              <Link to="/exhibition" className="ks-btn-secondary">
+                <QrCode className="h-5 w-5 text-brand-700 dark:text-brand-400" />
+                <span>Exhibition QR Hub</span>
               </Link>
             </div>
           </div>
