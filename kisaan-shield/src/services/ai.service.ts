@@ -70,12 +70,11 @@ export async function askKisaanAI(payload: {
     }
 
     if (contentType.includes('application/json')) {
-      const errData = (await response.json()) as { error?: string };
+      const errData = (await response.json()) as { error?: string; diagnostic?: string; code?: string };
+      const diagnostic = errData.diagnostic ? `\\nDiagnostic: ${errData.diagnostic}` : '';
       return {
         ok: false,
-        error:
-          errData.error ||
-          'Kisaan AI is currently unavailable. Please verify GEMINI_API_KEY on the server.',
+        error: `${errData.error || 'Kisaan AI is currently unavailable. Please verify GEMINI_API_KEY on the server.'}${diagnostic}`,
       };
     }
 
