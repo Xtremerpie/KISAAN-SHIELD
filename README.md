@@ -75,3 +75,22 @@ git push -u origin main
 ```
 
 Import the repository in [vercel.com](https://vercel.com), set Framework Preset to **Vite**, add your environment variables in Vercel Project Settings, and deploy.
+
+
+---
+
+## Exhibition Access & QR Codes
+
+**Open the professional Exhibition Access Hub:** https://kisaan-shield.vercel.app/exhibition
+
+The hub provides QR cards for:
+- KISAAN SHIELD main platform
+- KISAAN BAZAAR marketplace
+- System Architecture
+- GitHub source repository
+
+It also includes a suggested live demonstration sequence and a print-friendly QR access sheet. Open the hub and use **Print QR access sheet** to print it for the exhibition.
+
+See [EXHIBITION-KIT.md](./EXHIBITION-KIT.md) for the full visitor workflow, setup checklist, hardware-demo guidance and honest packaging status.
+
+> Note: the QR hub is a web feature. It does not mean a standalone Android APK or Windows EXE has been packaged.
