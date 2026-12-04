@@ -86,11 +86,19 @@ export default function SellPage() {
       );
       if (profileError) throw new Error(`Profile setup failed: ${profileError.message}`);
 
-      const { error: roleError } = await supabase.from('user_roles').upsert(
-        { user_id: user.id, role: 'seller' },
-        { onConflict: 'user_id,role' }
-      );
-      if (roleError) throw new Error(`Seller role setup failed: ${roleError.message}`);
+      const { data: existingSellerRole, error: roleReadError } = await supabase
+        .from('user_roles')
+        .select('id')
+        .eq('user_id', user.id)
+        .eq('role', 'seller')
+        .maybeSingle();
+      if (roleReadError) throw new Error(`Could not check seller role: ${roleReadError.message}`);
+      if (!existingSellerRole) {
+        const { error: roleInsertError } = await supabase
+          .from('user_roles')
+          .insert({ user_id: user.id, role: 'seller' });
+        if (roleInsertError) throw new Error(`Seller role setup failed: ${roleInsertError.message}`);
+      }
 
       const { error: spErr } = await supabase.from('seller_profiles').upsert(
         {
