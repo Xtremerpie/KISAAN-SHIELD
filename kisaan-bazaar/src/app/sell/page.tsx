@@ -37,7 +37,9 @@ export default function SellPage() {
     );
   }
 
-  if (user.sellerProfileId || user.roles.includes('seller')) {
+  // A seller role without its seller_profiles row is an incomplete onboarding
+  // state; keep the form available so the user can repair it.
+  if (user.sellerProfileId) {
     return (
       <div className="kb-card mx-auto max-w-xl p-8 text-center space-y-4">
         <CheckCircle2 className="mx-auto h-10 w-10 text-brand-700" />
