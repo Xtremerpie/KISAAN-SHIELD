@@ -72,7 +72,7 @@ export const en = {
     heroFarm2Fork: 'Open KISAAN BAZAAR',
     heroVoicePrompt: 'Ask by Voice (Kisaan AI)',
     featuresHeading: 'Four Core Agricultural Modules',
-    featuresSubheading: 'Simple, trustworthy tools designed for farmers, families, and exhibition visitors.',
+    featuresSubheading: 'Simple, practical tools for farmers and rural communities.',
     howItWorksHeading: 'How KISAAN SHIELD Works',
     howSteps: [
       { title: '1. Connect & Learn', desc: 'Join your district Mandi Community and read verified crop, weather, and government scheme guides.' },
@@ -205,10 +205,10 @@ export const en = {
   },
   footer: {
     about: 'About KISAAN SHIELD',
-    aboutText: 'An exhibition-ready, accessible agricultural technology platform connecting farmers, crop knowledge, markets, and smart farming.',
+    aboutText: 'An accessible agricultural platform connecting farmers, crop knowledge, markets, and smart farming.',
     sections: 'Platform Sections',
     legal: 'Information & Scope',
-    exhibitionNote: 'Built for science exhibition demonstration & practical farmer empowerment. No real payments are processed.',
+    exhibitionNote: 'Marketplace payments are not enabled. No real payments are processed.',
     privacy: 'Privacy Policy',
     terms: 'Terms of Use',
     contact: 'Feedback & Contact',
@@ -216,7 +216,7 @@ export const en = {
   settings: {
     subtitle: 'Choose your preferred language, screen theme, and account mode.',
     themeHeading: 'Display Theme',
-    accountHeading: 'Account & Exhibition Mode',
+    accountHeading: 'Account & Preferences',
   },
 };
 
