@@ -5,14 +5,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   ArrowRight,
-  CheckCircle2,
-  CreditCard,
-  Headphones,
-  PackageCheck,
   Search,
-  ShieldCheck,
   Sprout,
-  Truck,
 } from 'lucide-react';
 import { ProductCard } from '@/components/ProductCard';
 import { useBazaar } from '@/contexts/BazaarContext';
@@ -28,13 +22,11 @@ export default function HomePage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [categories, setCategories] = useState<CategoryItem[]>([]);
   const [featured, setFeatured] = useState<ProductListing[]>([]);
-  const [isDemoData, setIsDemoData] = useState(false);
 
   useEffect(() => {
     fetchCategories().then(setCategories);
     fetchProducts({ page: 1, pageSize: 6 }).then((res) => {
       setFeatured(res.products);
-      setIsDemoData(res.isDemoData);
     });
   }, []);
 
