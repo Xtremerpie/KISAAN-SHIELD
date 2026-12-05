@@ -145,7 +145,7 @@ export async function fetchProducts(filters: ProductQueryFilters = {}): Promise<
     const to = from + pageSize - 1;
     const { data, count, error } = await query.range(from, to);
 
-    if (!error && data) {
+    if (!error && data && data.length > 0) {
       let mapped = data.map((r) => mapDbRowToProduct(r as Record<string, unknown>));
       if (filters.category && filters.category !== 'All') {
         mapped = mapped.filter((p) => p.category_slug === filters.category);
@@ -161,7 +161,7 @@ export async function fetchProducts(filters: ProductQueryFilters = {}): Promise<
   }
 
   // Strictly development-only demo data when Supabase is unconfigured & demo mode enabled
-  if (isDemoModeEnabled && page === 1) {
+  if (isDemoModeEnabled) {
     let list = [...SHOWCASE_PRODUCTS];
     if (filters.search) {
       const q = filters.search.trim().toLowerCase();
@@ -194,7 +194,9 @@ export async function fetchProducts(filters: ProductQueryFilters = {}): Promise<
     if (filters.sort === 'price_asc') list.sort((a, b) => a.price_per_unit - b.price_per_unit);
     if (filters.sort === 'price_desc') list.sort((a, b) => b.price_per_unit - a.price_per_unit);
 
-    return { products: list, total: list.length, isDemoData: true };
+    const total = list.length;
+    const start = (page - 1) * pageSize;
+    return { products: list.slice(start, start + pageSize), total, isDemoData: true };
   }
 
   return { products: [], total: 0, isDemoData: false };
