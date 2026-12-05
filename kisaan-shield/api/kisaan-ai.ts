@@ -143,7 +143,7 @@ async function retrieveLiveMandiSnippet(
   const apiKey = process.env.DATA_GOV_IN_API_KEY;
   if (!apiKey) {
     return {
-      text: `MANDI PRICE STATUS: Official data.gov.in AGMARKNET API key is not configured on the server, so live mandi prices for ${crop || 'this crop'} ${location ? `in ${location}` : ''} could not be retrieved. Do NOT invent a price; direct the user to https://agmarknet.gov.in/ or https://www.enam.gov.in/web/.`,
+      text: `MANDI PRICE STATUS: Live mandi prices for ${crop || 'this crop'} ${location ? `in ${location}` : ''} could not be retrieved right now. Do NOT estimate a price; direct the user to https://agmarknet.gov.in/ or https://www.enam.gov.in/web/.`,
     };
   }
 
@@ -157,7 +157,7 @@ async function retrieveLiveMandiSnippet(
 
     const res = await fetch(url.toString(), { signal: AbortSignal.timeout(6000) });
     if (!res.ok) {
-      return { text: 'MANDI PRICE STATUS: Upstream AGMARKNET dataset returned an error. Do not guess prices.' };
+      return { text: 'MANDI PRICE STATUS: Live mandi prices are temporarily unavailable. Do not guess prices; direct the user to the official AGMARKNET portal.' };
     }
     const data = (await res.json()) as {
       records?: Array<{
@@ -197,7 +197,7 @@ async function retrieveLiveMandiSnippet(
       },
     };
   } catch {
-    return { text: 'MANDI PRICE STATUS: Unable to reach AGMARKNET dataset. Do not invent prices.' };
+    return { text: 'MANDI PRICE STATUS: Live mandi prices are temporarily unavailable. Do not invent prices; direct the user to the official AGMARKNET portal.' };
   }
 }
 
