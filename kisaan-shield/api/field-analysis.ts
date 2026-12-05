@@ -71,11 +71,11 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       mode: 'statistical-fallback',
       stats,
       analysis: [
-        `Field Condition Summary (${isDemoMode ? 'DEMO TELEMETRY' : 'LIVE SENSOR DATA'}): Over ${periodDays} days (${stats.count} readings) on ${fieldName} (${crop}), measured soil moisture averaged ${stats.moistureAvg}% (range ${stats.moistureMin}%–${stats.moistureMax}%).`,
+        `Field Condition Summary (${isDemoMode ? 'SAMPLE SENSOR READINGS' : 'LIVE SENSOR DATA'}): Over ${periodDays} days (${stats.count} readings) on ${fieldName} (${crop}), measured soil moisture averaged ${stats.moistureAvg}% (range ${stats.moistureMin}%–${stats.moistureMax}%).`,
         `Irrigation Observations: Moisture readings alone do not guarantee exact irrigation volume—soil texture, crop root depth, and upcoming rain forecast should also be checked before irrigating.`,
         `Environmental Condition Summary: Ambient temperature ranged from ${stats.tempMin}°C to ${stats.tempMax}°C (avg ${stats.tempAvg}°C) with average relative humidity of ${stats.humidityAvg}%${stats.lightAvg !== null ? ` and average light intensity of ${stats.lightAvg}%` : ''}.`,
         `Unusual Readings: ${stats.moistureMin < 30 ? 'Periods below 30% soil moisture detected.' : stats.moistureMax > 78 ? 'Periods above 78% soil moisture detected.' : 'No extreme sensor spikes detected in this window.'}`,
-        `Suggested Next Steps: Inspect root-zone moisture manually in the field and configure GEMINI_API_KEY on the server for full AI-assisted agronomic insights.`,
+        `Suggested Next Steps: Inspect root-zone moisture manually in the field and AI-assisted interpretation is temporarily unavailable; this summary is based on the readings shown.`,
       ].join('\n\n'),
     });
   }
@@ -89,7 +89,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
 
   const prompt = `You are Kisaan AI analysing ${periodDays}-day IoT field sensor telemetry.
 ${langPrompt}
-Data Type: ${isDemoMode ? 'DEMONSTRATION / SIMULATED READINGS (state clearly this is demo telemetry)' : 'REAL CONNECTED SENSOR READINGS'}
+Data Type: ${isDemoMode ? 'SAMPLE / SIMULATED READINGS (state clearly these are sample readings)' : 'REAL CONNECTED SENSOR READINGS'}
 Crop: ${crop} | Field: ${fieldName}
 Measured Summary (${stats.count} readings):
 - Soil Moisture: avg ${stats.moistureAvg}%, min ${stats.moistureMin}%, max ${stats.moistureMax}%
@@ -108,7 +108,7 @@ RULES:
    - Unusual Readings
    - Suggested Next Steps`;
 
-  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+  const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
   try {
     const geminiRes = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`,
@@ -139,6 +139,6 @@ RULES:
   return res.status(200).json({
     mode: 'statistical-fallback',
     stats,
-    analysis: `Gemini AI was unreachable. Measured ${periodDays}-day averages for ${fieldName} (${crop}): Soil Moisture ${stats.moistureAvg}%, Temperature ${stats.tempAvg}°C, Humidity ${stats.humidityAvg}%.`,
+    analysis: `AI-assisted interpretation is temporarily unavailable. A basic summary from the measured readings is shown. Measured ${periodDays}-day averages for ${fieldName} (${crop}): Soil Moisture ${stats.moistureAvg}%, Temperature ${stats.tempAvg}°C, Humidity ${stats.humidityAvg}%.`,
   });
 }
