@@ -59,8 +59,8 @@ export const CROP_KNOWLEDGE_DATA: CropGuide[] = [
       'idle', 'idle', 'idle', 'idle',
       'idle', 'sowing', 'sowing', 'vegetative',
     ],
-    mspLabel: 'MSP 2025-26 RMS: ₹2,425 / quintal',
-    mspSource: 'CACP / Govt. of India Official Rabi MSP Notification',
+    mspLabel: 'MSP 2027-28 RMS: ₹2,610 / quintal',
+    mspSource: 'Govt. of India MSP notification for Rabi Marketing Season 2027-28',
     mspHistory: [
       { year: '2022-23', price: 2125 },
       { year: '2023-24', price: 2275 },
@@ -117,8 +117,8 @@ export const CROP_KNOWLEDGE_DATA: CropGuide[] = [
       'sowing', 'sowing', 'vegetative', 'vegetative',
       'flowering', 'harvest', 'harvest', 'idle',
     ],
-    mspLabel: 'MSP 2024-25 KMS (Common): ₹2,300 / quintal',
-    mspSource: 'Govt. of India Kharif MSP Notification',
+    mspLabel: 'MSP 2026-27 KMS (Common): ₹2,441 / quintal',
+    mspSource: 'Govt. of India MSP notification for Kharif Marketing Season 2026-27',
     mspHistory: [
       { year: '2022-23', price: 2040 },
       { year: '2023-24', price: 2183 },
@@ -175,8 +175,8 @@ export const CROP_KNOWLEDGE_DATA: CropGuide[] = [
       'idle', 'idle', 'idle', 'idle',
       'sowing', 'sowing', 'vegetative', 'vegetative',
     ],
-    mspLabel: 'MSP 2025-26 RMS: ₹5,950 / quintal',
-    mspSource: 'CACP / Govt. of India Official Rabi MSP Notification',
+    mspLabel: 'MSP 2027-28 RMS: ₹6,613 / quintal',
+    mspSource: 'Govt. of India MSP notification for Rabi Marketing Season 2027-28',
     mspHistory: [
       { year: '2022-23', price: 5450 },
       { year: '2023-24', price: 5650 },
@@ -233,8 +233,8 @@ export const CROP_KNOWLEDGE_DATA: CropGuide[] = [
       'sowing', 'vegetative', 'vegetative', 'flowering',
       'flowering', 'harvest', 'harvest', 'harvest',
     ],
-    mspLabel: 'MSP 2024-25 KMS (Medium Staple): ₹7,121 / quintal',
-    mspSource: 'Govt. of India Kharif MSP Notification',
+    mspLabel: 'MSP 2026-27 KMS (Medium Staple): ₹8,267 / quintal',
+    mspSource: 'Govt. of India MSP notification for Kharif Marketing Season 2026-27',
     mspHistory: [
       { year: '2022-23', price: 6080 },
       { year: '2023-24', price: 6620 },
@@ -286,8 +286,8 @@ export const CROP_KNOWLEDGE_DATA: CropGuide[] = [
       'idle', 'sowing', 'vegetative', 'flowering',
       'harvest', 'harvest', 'idle', 'idle',
     ],
-    mspLabel: 'MSP 2024-25 KMS: ₹2,225 / quintal',
-    mspSource: 'Govt. of India Kharif MSP Notification',
+    mspLabel: 'MSP 2026-27 KMS: ₹2,410 / quintal',
+    mspSource: 'Govt. of India MSP notification for Kharif Marketing Season 2026-27',
     mspHistory: [
       { year: '2022-23', price: 1962 },
       { year: '2023-24', price: 2090 },
@@ -341,11 +341,7 @@ export const CROP_KNOWLEDGE_DATA: CropGuide[] = [
     ],
     mspLabel: 'Market-driven crop (No Central MSP)',
     mspSource: 'No Central MSP applies; check current local mandi rates before selling',
-    mspHistory: [
-      { year: '2022-23', price: 1050 },
-      { year: '2023-24', price: 1200 },
-      { year: '2024-25', price: 1350 },
-    ],
+    mspHistory: [],
     irrigationGuide:
       'Light, frequent ridge irrigation keeps soil moist without waterlogging tubers.',
     fertilizerGuide:
