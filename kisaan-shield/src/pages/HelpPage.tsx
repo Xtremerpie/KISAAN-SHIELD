@@ -54,7 +54,7 @@ export function HelpPage() {
       steps: [
         'Open Field Monitoring and sign in to register your ESP8266 NodeMCU or ESP32 device.',
         'Note your Device ID and configure your microcontroller to send Wi-Fi POST requests to /api/sensor-ingest with your device token.',
-        'Once connected, live soil moisture, temperature, humidity, and light readings appear separately from Demo Mode.',
+        'Once connected, live soil moisture, temperature, humidity, and light readings appear separately from sample sensor data.',
       ],
     },
   ];
@@ -67,7 +67,7 @@ export function HelpPage() {
             Help & Support
           </h1>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-            Short, practical step-by-step instructions for farmers and exhibition visitors.
+            Quick answers and practical steps for using KISAAN SHIELD.
           </p>
         </div>
         <SpeakButton text="Welcome to KISAAN SHIELD Help. You can use Mandi Community to talk to local farmers, KISAAN BAZAAR to sell crops, Agricultural Helper for government schemes and crop guides, and Field Monitoring for soil sensors." />
