@@ -44,6 +44,21 @@ export default function CheckoutPage() {
     );
   }
 
+  if (hasIllustrativeItems) {
+    return (
+      <div className="kb-card mx-auto max-w-lg space-y-4 p-8 text-center">
+        <h1 className="text-xl font-bold text-slate-900">Checkout is not available for these listings</h1>
+        <p className="text-sm leading-relaxed text-slate-600">
+          Your cart contains catalogue examples rather than active seller offers. You can browse the products, but no real order or payment can be created from these items.
+        </p>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Link href="/explore" className="kb-btn-primary">Continue Shopping</Link>
+          <button type="button" onClick={clearCart} className="kb-btn-secondary">Clear Cart</button>
+        </div>
+      </div>
+    );
+  }
+
   if (cart.length === 0 && !sandboxStep) {
     return (
       <div className="kb-card mx-auto max-w-lg p-8 text-center space-y-4">
