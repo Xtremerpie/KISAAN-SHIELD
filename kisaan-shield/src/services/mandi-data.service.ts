@@ -46,12 +46,13 @@ export async function fetchLiveMandiPrices(filters: {
         source: string;
         sourceUrl: string;
         lastUpdated: string;
-        cacheStatus: 'live' | 'cached';
+        cacheStatus: 'live' | 'cached' | 'unavailable';
         disclaimer: string;
+        available?: boolean;
         records: MandiPriceRecord[];
       };
       return {
-        available: true,
+        available: data.available !== false && data.records.length > 0,
         source: data.source,
         sourceUrl: data.sourceUrl,
         lastUpdated: data.lastUpdated,
@@ -70,7 +71,6 @@ export async function fetchLiveMandiPrices(filters: {
         lastUpdated: new Date().toISOString(),
         cacheStatus: 'unavailable',
         disclaimer: 'Live mandi prices require DATA_GOV_IN_API_KEY configured on the server.',
-        error: err.error || 'Official mandi price feed is currently unavailable.',
         records: [],
       };
     }
@@ -81,10 +81,7 @@ export async function fetchLiveMandiPrices(filters: {
       sourceUrl: 'https://agmarknet.gov.in/',
       lastUpdated: new Date().toISOString(),
       cacheStatus: 'unavailable',
-      disclaimer:
-        'Live AGMARKNET API route (/api/mandi-prices) is served via Vercel Functions with DATA_GOV_IN_API_KEY.',
-      error:
-        'Live mandi price API is unavailable in local static dev mode. Deploy to Vercel or run `vercel dev` with DATA_GOV_IN_API_KEY, or check official AGMARKNET directly.',
+      disclaimer: 'Live market prices are temporarily unavailable. Check the official market portals for the latest reported rates.',
       records: [],
     };
   } catch {
@@ -94,8 +91,7 @@ export async function fetchLiveMandiPrices(filters: {
       sourceUrl: 'https://agmarknet.gov.in/',
       lastUpdated: new Date().toISOString(),
       cacheStatus: 'unavailable',
-      disclaimer: 'Could not reach AGMARKNET price endpoint.',
-      error: 'Network timeout or server unavailable while loading mandi prices.',
+      disclaimer: 'Live market prices are temporarily unavailable. Check the official market portals for the latest reported rates.',
       records: [],
     };
   }
