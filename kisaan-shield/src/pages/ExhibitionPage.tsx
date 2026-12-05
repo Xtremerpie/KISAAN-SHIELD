@@ -109,7 +109,7 @@ export function ExhibitionPage() {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white/80 px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-800 dark:border-brand-800 dark:bg-brand-950/60 dark:text-brand-200 print:border-slate-300 print:bg-white">
-              <QrCode className="h-4 w-4" /> Exhibition access hub
+              <QrCode className="h-4 w-4" /> KISAAN SHIELD access hub
             </div>
             <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-4xl print:text-black">
               Explore KISAAN SHIELD
@@ -121,7 +121,7 @@ export function ExhibitionPage() {
             <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200">
               <span className="rounded-full bg-white px-3 py-1.5 dark:bg-[#1b2b21] print:border print:border-slate-300">Punjabi • हिन्दी • English</span>
               <span className="rounded-full bg-white px-3 py-1.5 dark:bg-[#1b2b21] print:border print:border-slate-300">Mobile friendly</span>
-              <span className="rounded-full bg-white px-3 py-1.5 dark:bg-[#1b2b21] print:border print:border-slate-300">Live web demonstration</span>
+              <span className="rounded-full bg-white px-3 py-1.5 dark:bg-[#1b2b21] print:border print:border-slate-300">Interactive web platform</span>
             </div>
           </div>
           <div className="flex shrink-0 flex-col gap-2 print:hidden">
@@ -153,7 +153,7 @@ export function ExhibitionPage() {
       <section className="space-y-4">
         <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white">A farmer-first digital ecosystem</h2>
-          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">A quick visual introduction for visitors and judges.</p>
+          <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">A visual overview of the platform and its core capabilities.</p>
         </div>
         <div className="grid gap-4 md:grid-cols-3">
           <article className="ks-card overflow-hidden">
@@ -176,13 +176,13 @@ export function ExhibitionPage() {
         <div className="ks-card p-5 sm:p-6">
           <div className="flex items-center gap-2">
             <BookOpen className="h-5 w-5 text-brand-700 dark:text-brand-400" />
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white">Suggested demonstration flow</h2>
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white">Platform walkthrough</h2>
           </div>
           <ol className="mt-4 space-y-3 text-sm text-slate-700 dark:text-slate-300">
             {[
               ['01', 'Start at KISAAN SHIELD', 'Introduce the farmer dashboard and language options.'],
               ['02', 'Explore farmer services', 'Show crop knowledge, mandi community, Kisaan AI and field monitoring.'],
-              ['03', 'Open KISAAN BAZAAR', 'Demonstrate the connected marketplace and crop listing journey.'],
+              ['03', 'Open KISAAN BAZAAR', 'Explore the marketplace and product listing journey.'],
               ['04', 'Explain the technology', 'Use the architecture page to describe data flow and hardware integration.'],
             ].map(([number, title, detail]) => (
               <li key={number} className="flex gap-3">
@@ -195,13 +195,13 @@ export function ExhibitionPage() {
         <div className="ks-card p-5 sm:p-6">
           <div className="flex items-center gap-2">
             <Wifi className="h-5 w-5 text-brand-700 dark:text-brand-400" />
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white">Before the demo</h2>
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white">Before you begin</h2>
           </div>
           <ul className="mt-4 space-y-3 text-sm text-slate-700 dark:text-slate-300">
             {[
-              'Connect the demonstration phone or laptop to the internet.',
+              'Connect your phone or laptop to the internet.',
               'Open each QR destination once before visitors arrive.',
-              'Use clearly labelled demo data wherever hardware is not connected.',
+              'Check the live-data status wherever hardware is not connected.',
               'Never share passwords, API keys or private access tokens on the display.',
             ].map((line) => (
               <li key={line} className="flex gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-700 dark:text-brand-400" /><span>{line}</span></li>
@@ -214,7 +214,7 @@ export function ExhibitionPage() {
         <p className="font-bold tracking-wide text-slate-700 dark:text-slate-300">KISAAN SHIELD</p>
         <p className="mt-1">Connecting Farmers. Empowering Agriculture.</p>
         <p className="mt-1">Project source: github.com/Xtremerpie/KISAAN-SHIELD</p>
-        <p className="mt-3 print:hidden">Exhibition access page: {EXHIBITION_URL}</p>
+        <p className="mt-3 print:hidden">Open the platform from the QR codes above.</p>
       </footer>
 
       <style>{`
