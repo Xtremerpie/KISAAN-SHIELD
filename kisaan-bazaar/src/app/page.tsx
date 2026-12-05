@@ -117,11 +117,6 @@ export default function HomePage() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-2xl font-bold text-slate-900">Featured Farm Listings</h2>
-            {isDemoData && (
-              <p className="text-xs font-semibold text-amber-800">
-                Showing clearly labelled Development Sample listings (connect Supabase to display live farmer listings).
-              </p>
-            )}
           </div>
           <Link href="/explore" className="text-sm font-semibold text-brand-700 hover:underline">
             Explore All →
@@ -143,63 +138,6 @@ export default function HomePage() {
             ))}
           </div>
         )}
-      </section>
-
-      {/* 4. How It Works */}
-      <section className="space-y-4">
-        <h2 className="text-2xl font-bold text-slate-900">{t.nav.howItWorks}</h2>
-        <div className="grid gap-4 md:grid-cols-3">
-          {t.howItWorksSteps.map((step) => (
-            <div key={step.title} className="kb-card space-y-2 p-6">
-              <h3 className="text-lg font-bold text-brand-800">{step.title}</h3>
-              <p className="text-sm text-slate-600">{step.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* 5. Trust Section (Honest status disclosure) */}
-      <section className="kb-card p-6 sm:p-8">
-        <h2 className="text-xl font-bold text-slate-900">Trust, Transparency & Marketplace Safety</h2>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {[
-            {
-              icon: ShieldCheck,
-              title: 'Seller Verification',
-              desc: 'Sellers show real verification status (Unverified, Pending, or Admin-Verified). Never auto-badged.',
-            },
-            {
-              icon: CheckCircle2,
-              title: 'Transparent Details',
-              desc: 'Grade, moisture, harvest date, unit, and minimum order quantity shown upfront.',
-            },
-            {
-              icon: CreditCard,
-              title: 'Sandbox Payment Mode',
-              desc: 'Server-verified payment architecture currently runs in Sandbox Test Mode pending business KYC approval.',
-            },
-            {
-              icon: Truck,
-              title: 'Order Tracking',
-              desc: 'Timestamped order status updates from placement to farmer acceptance and pickup/delivery.',
-            },
-            {
-              icon: Headphones,
-              title: 'Dedicated Support',
-              desc: 'Controlled buyer-seller messaging, complaint reporting, and clear cancellation rules.',
-            },
-          ].map((item) => (
-            <div key={item.title} className="space-y-1.5 rounded-xl bg-stone-50 p-4">
-              <item.icon className="h-5 w-5 text-brand-700" />
-              <h3 className="text-sm font-bold text-slate-900">{item.title}</h3>
-              <p className="text-xs text-slate-600">{item.desc}</p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-4 flex items-center gap-2 text-xs text-slate-500">
-          <PackageCheck className="h-4 w-4 text-brand-700" />
-          <span>Multi-seller orders are split automatically into independent sub-orders per farmer.</span>
-        </div>
       </section>
     </div>
   );
