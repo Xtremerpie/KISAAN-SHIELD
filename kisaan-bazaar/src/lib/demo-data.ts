@@ -15,7 +15,7 @@ export const DEFAULT_CATEGORIES: CategoryItem[] = [
 
 export const isDemoModeEnabled = process.env.NEXT_PUBLIC_ENABLE_DEMO_MODE === 'true';
 
-// Clearly marked DEVELOPMENT-ONLY sample listings (shown ONLY when DB is empty & demo mode enabled)
+// Small development fixtures plus a separate 20-item preview catalogue.
 export const DEV_SAMPLE_PRODUCTS: ProductListing[] = [
   {
     id: '00000000-0000-0000-0000-00000000b001',
