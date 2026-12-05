@@ -39,11 +39,14 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
 
   const apiKey = process.env.DATA_GOV_IN_API_KEY;
   if (!apiKey) {
-    return res.status(503).json({
-      error: 'Official data.gov.in AGMARKNET API key (DATA_GOV_IN_API_KEY) is not configured on the server.',
-      code: 'MANDI_API_UNCONFIGURED',
+    return res.status(200).json({
+      available: false,
       source: 'AGMARKNET / data.gov.in',
       sourceUrl: 'https://agmarknet.gov.in/',
+      lastUpdated: new Date().toISOString(),
+      cacheStatus: 'unavailable',
+      disclaimer: 'Live market prices are temporarily unavailable. Check the official market portals for the latest reported rates.',
+      records: [],
     });
   }
 
@@ -76,9 +79,14 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
   try {
     const upstream = await fetch(url.toString(), { signal: AbortSignal.timeout(10000) });
     if (!upstream.ok) {
-      return res.status(502).json({
-        error: 'Official AGMARKNET (data.gov.in) service returned an error.',
-        code: 'MANDI_UPSTREAM_ERROR',
+      return res.status(200).json({
+        available: false,
+        source: 'AGMARKNET / data.gov.in',
+        sourceUrl: 'https://agmarknet.gov.in/',
+        lastUpdated: new Date().toISOString(),
+        cacheStatus: 'unavailable',
+        disclaimer: 'Live market prices are temporarily unavailable. Check the official market portals for the latest reported rates.',
+        records: [],
       });
     }
 
@@ -110,6 +118,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     }));
 
     const payload = {
+      available: records.length > 0,
       source: 'AGMARKNET via Open Government Data (data.gov.in)',
       sourceUrl: 'https://agmarknet.gov.in/',
       datasetUpdated: json.updated_date || null,
@@ -123,9 +132,14 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     MANDI_CACHE.set(cacheKey, { expiresAt: Date.now() + CACHE_TTL_MS, payload });
     return res.status(200).json(payload);
   } catch {
-    return res.status(503).json({
-      error: 'Unable to reach official AGMARKNET market price dataset.',
-      code: 'MANDI_UNAVAILABLE',
+    return res.status(200).json({
+      available: false,
+      source: 'AGMARKNET / data.gov.in',
+      sourceUrl: 'https://agmarknet.gov.in/',
+      lastUpdated: new Date().toISOString(),
+      cacheStatus: 'unavailable',
+      disclaimer: 'Live market prices are temporarily unavailable. Check the official market portals for the latest reported rates.',
+      records: [],
     });
   }
 }
