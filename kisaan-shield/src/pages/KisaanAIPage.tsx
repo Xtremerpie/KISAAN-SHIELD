@@ -30,6 +30,25 @@ const QUICK_PROMPTS: Record<'en' | 'hi' | 'pa', string[]> = {
   ],
 };
 
+function renderAssistantText(text: string) {
+  const parts = text.split(/(https:\/\/kisaan-shield\.vercel\.app\/(?:exhibition)?)/g);
+  return parts.map((part, index) =>
+    part.startsWith('https://kisaan-shield.vercel.app/') ? (
+      <a
+        key={index}
+        href={part}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="font-semibold text-brand-700 underline underline-offset-2 hover:text-brand-900 dark:text-brand-300 dark:hover:text-brand-200"
+      >
+        {part}
+      </a>
+    ) : (
+      <React.Fragment key={index}>{part}</React.Fragment>
+    )
+  );
+}
+
 export function KisaanAIPage() {
   const { t, language } = useLanguage();
   const [messages, setMessages] = useState<AIChatMessage[]>([
@@ -197,7 +216,7 @@ export function KisaanAIPage() {
                   <span>{msg.role === 'user' ? 'You' : 'Kisaan AI'}</span>
                 </div>
 
-                <p className="leading-relaxed">{msg.text}</p>
+                <p className="leading-relaxed">{msg.role === 'assistant' ? renderAssistantText(msg.text) : msg.text}</p>
 
                 {/* Clickable Retrieved Source Citations */}
                 {msg.citations && msg.citations.length > 0 && (
