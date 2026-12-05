@@ -59,7 +59,7 @@ export function ProductCard({ product }: { product: ProductListing }) {
 
           <div className="space-y-1 text-xs text-slate-600">
             <p className="flex items-center gap-1 font-medium text-slate-800">
-              <span>{product.seller.farmer_business_name}</span>
+              <span>{product.is_demo ? 'Example seller profile' : product.seller.farmer_business_name}</span>
               {product.seller.verification_status === 'verified' ? (
                 <CheckCircle2 className="h-3.5 w-3.5 text-brand-700" aria-label="Verified seller" />
               ) : (
@@ -73,7 +73,7 @@ export function ProductCard({ product }: { product: ProductListing }) {
               </span>
             </p>
             <p>
-              Available: <strong>{product.available_qty} {product.unit}</strong>
+              {product.is_demo ? 'Example quantity:' : 'Available:'} <strong>{product.available_qty} {product.unit}</strong>
             </p>
           </div>
         </div>
