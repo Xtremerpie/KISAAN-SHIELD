@@ -30,7 +30,7 @@ export default function CheckoutPage() {
   } | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const subtotal = cart.reduce((s, c) => s + c.quantity * c.product.price_per_unit, 0);
+  const subtotal = cart.reduce((s, c) => s + c.quantity * c.product.price_per_unit, 0);\n  const hasIllustrativeItems = cart.some((item) => item.product.is_demo);
   const stateObj = INDIAN_STATES.find((s) => s.state === state) ?? INDIAN_STATES[0];
 
   if (!user) {
