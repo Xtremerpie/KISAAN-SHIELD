@@ -143,7 +143,7 @@ export async function fetchProducts(filters: ProductQueryFilters = {}): Promise<
 
     const from = (page - 1) * pageSize;
     const to = from + pageSize - 1;
-    const { data, count, error } = await query.range(from, to);
+    const { data, count, error } = await query.range(isDemoModeEnabled ? 0 : from, isDemoModeEnabled ? 99 : to);
 
     if (!error && data && data.length > 0) {
       let mapped = data.map((r) => mapDbRowToProduct(r as Record<string, unknown>));
@@ -156,7 +156,32 @@ export async function fetchProducts(filters: ProductQueryFilters = {}): Promise<
       if (filters.minQty !== undefined) {
         mapped = mapped.filter((p) => p.available_qty >= filters.minQty!);
       }
-      return { products: mapped, total: count ?? mapped.length, isDemoData: false };
+      if (isDemoModeEnabled) {
+        let showcase = [...SHOWCASE_PRODUCTS];
+        if (filters.search) {
+          const q = filters.search.trim().toLowerCase();
+          showcase = showcase.filter((p) =>
+            [p.title, p.crop_type, p.variety ?? '', p.district, p.state].some((v) => v.toLowerCase().includes(q))
+          );
+        }
+        if (filters.category && filters.category !== 'All') showcase = showcase.filter((p) => p.category_slug === filters.category);
+        if (filters.state && filters.state !== 'All') showcase = showcase.filter((p) => p.state === filters.state);
+        if (filters.district && filters.district !== 'All') showcase = showcase.filter((p) => p.district === filters.district);
+        if (filters.minPrice !== undefined) showcase = showcase.filter((p) => p.price_per_unit >= filters.minPrice!);
+        if (filters.maxPrice !== undefined) showcase = showcase.filter((p) => p.price_per_unit <= filters.maxPrice!);
+        if (filters.minQty !== undefined) showcase = showcase.filter((p) => p.available_qty >= filters.minQty!);
+        if (filters.organic && filters.organic !== 'All') showcase = showcase.filter((p) => p.organic_status === filters.organic);
+        if (filters.deliveryOnly) showcase = showcase.filter((p) => p.delivery_available);
+        if (filters.verifiedOnly) showcase = showcase.filter((p) => p.seller.verification_status === 'verified');
+        if (filters.pricingMode && filters.pricingMode !== 'All') showcase = showcase.filter((p) => p.pricing_mode === filters.pricingMode);
+        const combined = [...mapped, ...showcase];
+        if (filters.sort === 'price_asc') combined.sort((a, b) => a.price_per_unit - b.price_per_unit);
+        else if (filters.sort === 'price_desc') combined.sort((a, b) => b.price_per_unit - a.price_per_unit);
+        const total = combined.length;
+        const start = (page - 1) * pageSize;
+        return { products: combined.slice(start, start + pageSize), total, isDemoData: true };
+      }
+      return { products: mapped.slice(0, pageSize), total: count ?? mapped.length, isDemoData: false };
     }
   }
 
