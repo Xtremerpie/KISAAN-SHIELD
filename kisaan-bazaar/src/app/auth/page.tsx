@@ -141,7 +141,7 @@ export default function AuthPage() {
                 }}
                 className="kb-btn-primary py-2 text-xs"
               >
-                Enter Demo Farmer Account
+                Open Preview Farmer Account
               </button>
               <button
                 type="button"
