@@ -19,7 +19,6 @@ const BAZAAR_URL =
   'https://kisaan-shield-hulj.vercel.app/';
 const ARCHITECTURE_URL = 'https://kisaan-shield.vercel.app/architecture';
 const REPOSITORY_URL = 'https://github.com/Xtremerpie/KISAAN-SHIELD';
-const EXHIBITION_URL = 'https://kisaan-shield.vercel.app/exhibition';
 
 type AccessItem = {
   title: string;
