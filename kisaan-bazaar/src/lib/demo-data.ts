@@ -483,7 +483,7 @@ export const SHOWCASE_PRODUCTS: ProductListing[] = [
     village_city: 'Junagadh',
     pickup_location_label: 'Junagadh agricultural market area',
     available_qty: 76,
-    images: [{ id: 'showcase-img-9', image_url: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=900&q=80', is_cover: true, display_order: 0 }],
+    images: [{ id: 'showcase-img-9', image_url: 'https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&w=900&q=80', is_cover: true, display_order: 0 }],
     seller: {
       ...DEV_SAMPLE_PRODUCTS[2].seller,
       id: '20000000-0000-4000-8000-000000000009',
@@ -755,7 +755,7 @@ export const SHOWCASE_PRODUCTS: ProductListing[] = [
     village_city: 'Mandsaur',
     pickup_location_label: 'Mandsaur agricultural market area',
     available_qty: 132,
-    images: [{ id: 'showcase-img-17', image_url: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=900&q=80', is_cover: true, display_order: 0 }],
+    images: [{ id: 'showcase-img-17', image_url: 'https://images.unsplash.com/photo-1500651230702-0e2d8a49d4ad?auto=format&fit=crop&w=900&q=80', is_cover: true, display_order: 0 }],
     seller: {
       ...DEV_SAMPLE_PRODUCTS[1].seller,
       id: '20000000-0000-4000-8000-000000000017',
@@ -812,7 +812,7 @@ export const SHOWCASE_PRODUCTS: ProductListing[] = [
     category_id: null,
     category_slug: 'other-agricultural-products',
     category_name: 'Jaggery',
-    title: 'Organic Jaggery Blocks',
+    title: 'Traditional Jaggery Blocks',
     crop_type: 'Jaggery',
     variety: 'Traditional Gur',
     description: 'Illustrative catalogue entry for organic jaggery blocks, with product details presented in the marketplace format.',
