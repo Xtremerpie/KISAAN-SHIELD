@@ -103,10 +103,10 @@ export function AuthPage() {
                   Supabase credentials are not configured yet (`VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY`).
                 </p>
                 <p className="text-xs">
-                  For exhibition demonstration without a live database, you can enter Demo Farmer Mode below.
+                  To explore the interface without a live database, you can open a preview farmer profile below.
                 </p>
                 <button type="button" onClick={handleEnterDemo} className="ks-btn-primary py-2 text-sm">
-                  Enter Demo Farmer Profile
+                  Open Preview Farmer Profile
                 </button>
               </div>
             </div>
