@@ -35,7 +35,7 @@ export function AboutLegalPage() {
         <h2 className="text-lg font-bold text-slate-900 dark:text-white">{t.footer.terms}</h2>
         <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-slate-700 dark:text-slate-300">
           <li>Marketplace orders and payments are handled separately on KISAAN BAZAAR according to its active integration mode (Sandbox vs Live).</li>
-          <li>When physical IoT hardware is not connected, Field Monitor clearly labels telemetry as Demo Mode and never mixes it with real readings.</li>
+          <li>When physical IoT hardware is not connected, Field Monitor clearly labels simulated telemetry as sample data and never mixes it with real readings.</li>
           <li>Kisaan AI provides general agricultural guidance. Consult a qualified agricultural expert or Krishi Vigyan Kendra (KVK) before applying chemical treatments.</li>
         </ul>
       </section>
