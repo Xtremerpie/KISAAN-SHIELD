@@ -1,5 +1,5 @@
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
-import { DEFAULT_CATEGORIES, DEV_SAMPLE_PRODUCTS, SHOWCASE_PRODUCTS, isDemoModeEnabled } from '@/lib/demo-data';
+import { DEFAULT_CATEGORIES, SHOWCASE_PRODUCTS, isDemoModeEnabled } from '@/lib/demo-data';
 import type { CategoryItem, ProductListing } from '@/lib/types';
 
 export interface ProductQueryFilters {
@@ -210,7 +210,7 @@ export async function fetchProductBySlug(slug: string): Promise<ProductListing |
       .maybeSingle();
     if (!error && data) return mapDbRowToProduct(data as Record<string, unknown>);
   }
-  if (!isSupabaseConfigured && isDemoModeEnabled) {
+  if (isDemoModeEnabled) {
     return SHOWCASE_PRODUCTS.find((p) => p.slug === slug) ?? null;
   }
   return null;
