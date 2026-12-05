@@ -12,6 +12,7 @@ import {
   Settings,
   ShieldCheck,
   ShoppingBasket,
+  QrCode,
   User,
   Users,
   WifiOff,
@@ -139,6 +140,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
               className="hidden items-center gap-1 rounded-xl border border-brand-200 bg-brand-50 px-2.5 py-2 text-xs font-semibold text-brand-800 hover:bg-brand-100 dark:border-brand-800 dark:bg-brand-950/60 dark:text-brand-200 sm:inline-flex"
             >
               <Mic className="h-4 w-4" />
+            </Link>
+
+            <Link
+              to="/exhibition"
+              title="Open Exhibition QR Hub"
+              aria-label="Open Exhibition QR Hub"
+              className="inline-flex items-center gap-1 rounded-xl border border-brand-200 bg-brand-50 px-2.5 py-2 text-xs font-semibold text-brand-800 hover:bg-brand-100 dark:border-brand-800 dark:bg-brand-950/60 dark:text-brand-200 sm:gap-1.5 sm:px-3 sm:text-sm"
+            >
+              <QrCode className="h-4 w-4 shrink-0" />
+              <span className="hidden sm:inline">Exhibition QR</span>
+              <span className="sm:hidden">QR</span>
             </Link>
 
             <Link
