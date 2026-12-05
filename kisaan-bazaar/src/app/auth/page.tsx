@@ -129,9 +129,9 @@ export default function AuthPage() {
           <div className="mt-4 space-y-2 rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs text-amber-950">
             <div className="flex items-start gap-2 font-bold">
               <ShieldAlert className="h-4 w-4 shrink-0" />
-              <span>Development Demo Mode (Supabase credentials not set)</span>
+              <span>Preview Access (database not connected)</span>
             </div>
-            <p>Test local buyer or seller flows without a live Supabase connection:</p>
+            <p>Explore the buyer and seller interface without a live database connection:</p>
             <div className="flex flex-wrap gap-2 pt-1">
               <button
                 type="button"
