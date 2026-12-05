@@ -99,6 +99,12 @@ export default function ProductDetailPage() {
 
   const handleSendInquiry = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (product.is_demo) {
+      setFeedback('Seller messaging is unavailable for illustrative catalogue entries.');
+      setContactOpen(false);
+      setInquiryText('');
+      return;
+    }
     if (!user) {
       router.push('/auth');
       return;
