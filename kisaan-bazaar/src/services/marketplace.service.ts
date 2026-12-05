@@ -1,5 +1,5 @@
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
-import { DEFAULT_CATEGORIES, DEV_SAMPLE_PRODUCTS, isDemoModeEnabled } from '@/lib/demo-data';
+import { DEFAULT_CATEGORIES, DEV_SAMPLE_PRODUCTS, SHOWCASE_PRODUCTS, isDemoModeEnabled } from '@/lib/demo-data';
 import type { CategoryItem, ProductListing } from '@/lib/types';
 
 export interface ProductQueryFilters {
@@ -161,8 +161,8 @@ export async function fetchProducts(filters: ProductQueryFilters = {}): Promise<
   }
 
   // Strictly development-only demo data when Supabase is unconfigured & demo mode enabled
-  if (!isSupabaseConfigured && isDemoModeEnabled) {
-    let list = [...DEV_SAMPLE_PRODUCTS];
+  if (isDemoModeEnabled && page === 1) {
+    let list = [...SHOWCASE_PRODUCTS];
     if (filters.search) {
       const q = filters.search.trim().toLowerCase();
       list = list.filter(
@@ -211,7 +211,7 @@ export async function fetchProductBySlug(slug: string): Promise<ProductListing |
     if (!error && data) return mapDbRowToProduct(data as Record<string, unknown>);
   }
   if (!isSupabaseConfigured && isDemoModeEnabled) {
-    return DEV_SAMPLE_PRODUCTS.find((p) => p.slug === slug) ?? null;
+    return SHOWCASE_PRODUCTS.find((p) => p.slug === slug) ?? null;
   }
   return null;
 }
