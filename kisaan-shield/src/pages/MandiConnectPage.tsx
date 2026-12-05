@@ -843,7 +843,7 @@ export function MandiConnectPage() {
                 {community?.display_name} — {t.mandi.tabChat}
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                {chatDemo ? 'Demonstration Chat History' : 'Live Supabase Realtime Chat'}
+                {chatDemo ? 'Example chat history' : 'Live Supabase Realtime Chat'}
               </p>
             </div>
             {chatDemo && <DemoBadge label={t.common.demoData} />}
