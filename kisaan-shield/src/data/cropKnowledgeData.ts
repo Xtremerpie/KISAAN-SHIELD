@@ -339,8 +339,8 @@ export const CROP_KNOWLEDGE_DATA: CropGuide[] = [
       'idle', 'idle', 'idle', 'idle',
       'idle', 'sowing', 'vegetative', 'flowering',
     ],
-    mspLabel: 'Market-driven crop (No Central MSP; demo benchmark ₹1,100–1,400/q)',
-    mspSource: 'Sample Exhibition Market Benchmark (check AGMARKNET for live mandi rates)',
+    mspLabel: 'Market-driven crop (No Central MSP)',
+    mspSource: 'No Central MSP applies; check current local mandi rates before selling',
     mspHistory: [
       { year: '2022-23', price: 1050 },
       { year: '2023-24', price: 1200 },
