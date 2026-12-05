@@ -70,24 +70,31 @@ export async function askKisaanAI(payload: {
     }
 
     if (contentType.includes('application/json')) {
-      const errData = (await response.json()) as { error?: string; diagnostic?: string; code?: string };
-      const diagnostic = errData.diagnostic ? `\nDiagnostic: ${errData.diagnostic}` : '';
+      const errData = (await response.json()) as { error?: string; code?: string };
+      const friendlyMessages: Record<string, string> = {
+        AI_UNCONFIGURED: 'Kisaan AI is temporarily unavailable. Please use the other platform sections in the meantime.',
+        RATE_LIMITED: 'Kisaan AI is receiving many requests. Please wait a moment and try again.',
+        UPSTREAM_RATE_LIMIT: 'Kisaan AI is busy right now. Please wait a moment and try again.',
+        GEMINI_KEY_OR_REQUEST_REJECTED: 'Kisaan AI is temporarily unavailable. Please try again later.',
+        GEMINI_MODEL_UNAVAILABLE: 'Kisaan AI is being updated. Please try again shortly.',
+        UPSTREAM_ERROR: 'Kisaan AI is temporarily unavailable. Please try again later.',
+      };
       return {
         ok: false,
-        error: `${errData.error || 'Kisaan AI is currently unavailable. Please verify GEMINI_API_KEY on the server.'}${diagnostic}`,
+        error: friendlyMessages[errData.code || ''] || 'Kisaan AI could not complete this request right now. Please try again shortly.',
       };
     }
 
     return {
       ok: false,
       error:
-        'Live Kisaan AI requires Vercel serverless functions (`/api/kisaan-ai`) with GEMINI_API_KEY configured. Use Crop Knowledge, Weather, or Government Services directly in the meantime.',
+        'Kisaan AI is temporarily unavailable. Please use the other platform sections in the meantime.',
     };
   } catch {
     return {
       ok: false,
       error:
-        'Unable to reach Kisaan AI right now. Your connection may be offline or the server is unavailable.',
+        'Kisaan AI could not be reached. Check your internet connection and try again.',
     };
   }
 }
