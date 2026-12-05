@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Bot, ExternalLink, Landmark, Send, ShieldAlert, Trash2, Volume2, VolumeX } from 'lucide-react';
-import { DataUnavailable } from '../components/DataStatus';
 import { SpeakButton } from '../components/SpeakButton';
 import { VoiceInputButton } from '../components/VoiceInputButton';
 import { useLanguage } from '../contexts/LanguageContext';
@@ -159,10 +158,10 @@ export function KisaanAIPage() {
       {/* Honest AI Unavailable State (never fakes AI answers) */}
       {aiError && (
         <div className="space-y-3">
-          <DataUnavailable
-            title="Live AI Service Unavailable"
-            message={aiError}
-          />
+          <div className="rounded-2xl border border-sky-200 bg-sky-50 p-4 dark:border-sky-900 dark:bg-sky-950/30">
+            <p className="text-sm font-semibold text-sky-950 dark:text-sky-100">Kisaan AI could not complete that request.</p>
+            <p className="mt-1 text-xs text-sky-800 dark:text-sky-200">{aiError}</p>
+          </div>
           <div className="flex flex-wrap gap-2">
             <Link to="/crop-knowledge" className="ks-btn-secondary py-2 text-xs">
               Browse Crop Knowledge
