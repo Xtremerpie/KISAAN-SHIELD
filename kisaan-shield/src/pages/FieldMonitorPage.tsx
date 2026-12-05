@@ -15,7 +15,6 @@ import {
 import {
   DataLoading,
   DataSourceLabel,
-  DataUnavailable,
   LastUpdated,
 } from '../components/DataStatus';
 import { DemoBadge } from '../components/DemoBadge';
@@ -81,7 +80,7 @@ export function FieldMonitorPage() {
       const data = await fetchLiveWeather(city, state);
       setWeather(data);
     } catch (err) {
-      setWeatherError(err instanceof Error ? err.message : 'Unable to fetch live weather.');
+      setWeatherError('Weather updates are temporarily unavailable. Please try again later.');
     } finally {
       setWeatherLoading(false);
     }
@@ -182,7 +181,7 @@ export function FieldMonitorPage() {
       setDevName('');
       setDevField('');
     } catch (err) {
-      setRegError(err instanceof Error ? err.message : 'Unable to register device.');
+      setRegError('The device could not be registered. Check your connection, account access, and device details, then try again.');
     }
   };
 
@@ -275,11 +274,11 @@ export function FieldMonitorPage() {
 
         {weatherLoading && <DataLoading message="Fetching live weather from Open-Meteo..." />}
         {!weatherLoading && weatherError && (
-          <DataUnavailable
-            title="Weather Information Unavailable"
-            message={weatherError}
-            onRetry={() => loadWeather(weatherCity, weatherState)}
-          />
+          <div className="rounded-2xl border border-sky-200 bg-sky-50 p-4 text-sm text-sky-900 dark:border-sky-900 dark:bg-sky-950/30 dark:text-sky-100">
+            <p className="font-semibold">Weather updates are temporarily unavailable.</p>
+            <p className="mt-1 text-xs">Please try again in a moment. Sensor monitoring and the rest of the platform remain available.</p>
+            <button type="button" onClick={() => loadWeather(weatherCity, weatherState)} className="ks-btn-secondary mt-3 py-2 text-xs">Try again</button>
+          </div>
         )}
 
         {!weatherLoading && !weatherError && weather && (
@@ -309,7 +308,7 @@ export function FieldMonitorPage() {
         )}
       </section>
 
-      {/* SECTION B: IoT SENSOR TELEMETRY (Strict Real vs Demo Mode Separation) */}
+      {/* SECTION B: IoT SENSOR TELEMETRY (Strict Real vs Sample Readings Separation) */}
       <section className="space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
@@ -317,7 +316,7 @@ export function FieldMonitorPage() {
               IoT Field Sensor Telemetry
             </h2>
             {dataMode === 'demo' ? (
-              <DemoBadge label="DEMO — No hardware connected" />
+              <DemoBadge label="Sample sensor readings" />
             ) : (
               <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800 dark:bg-emerald-900 dark:text-emerald-200">
                 REAL HARDWARE MODE
@@ -545,7 +544,7 @@ export function FieldMonitorPage() {
                   Kisaan AI — 6-Day Field Sensor Analysis
                 </h3>
                 <p className="text-xs text-slate-500">
-                  Distinguishes measured readings from general recommendations ({dataMode === 'demo' ? 'Using Demo Telemetry' : 'Using Real Sensor Readings'}).
+                  Distinguishes measured readings from general recommendations ({dataMode === 'demo' ? 'Using Sample Readings' : 'Using Real Sensor Readings'}).
                 </p>
               </div>
             </div>
