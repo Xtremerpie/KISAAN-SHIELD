@@ -396,7 +396,7 @@ export function FieldMonitorPage() {
             </div>
           ) : devices.length === 0 ? (
             <p className="text-xs font-semibold text-amber-800 dark:text-amber-300">
-              No physical ESP8266/ESP32 devices registered for your account yet. Click &ldquo;Register ESP8266/ESP32&rdquo; or switch to Demo Mode.
+              No supported sensor devices are linked to this account yet. Register an ESP8266 or ESP32 to view live readings.
             </p>
           ) : (
             <div className="flex flex-wrap items-center gap-3 text-xs">
