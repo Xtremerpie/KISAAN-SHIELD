@@ -30,7 +30,7 @@ export function ProductCard({ product }: { product: ProductListing }) {
         <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
           {product.is_demo && (
             <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-900 shadow-sm">
-              Development Sample
+              Illustrative listing
             </span>
           )}
           <span className="rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-bold text-slate-800 shadow-sm">
