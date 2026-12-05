@@ -1185,7 +1185,7 @@ export function MandiConnectPage() {
                   Mandi prices vary by market, crop grade, and trading conditions.
                 </p>
               </div>
-              {mandiPrices && (
+              {mandiPrices?.available && (
                 <div className="flex flex-wrap items-center gap-2">
                   <DataSourceLabel
                     source={mandiPrices.source}
