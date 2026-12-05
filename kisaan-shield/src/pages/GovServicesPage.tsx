@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { CheckCircle2, ExternalLink, Globe, Landmark, Search } from 'lucide-react';
-import { DataLoading, DataUnavailable, LastUpdated } from '../components/DataStatus';
+import { DataLoading, LastUpdated } from '../components/DataStatus';
 import { SpeakButton } from '../components/SpeakButton';
 import { useLanguage } from '../contexts/LanguageContext';
 import {
@@ -192,13 +192,10 @@ export function GovServicesPage() {
         {webLoading && <DataLoading message="Searching authoritative agricultural sources..." />}
 
         {!webLoading && webResults && !webResults.available && (
-          <DataUnavailable
-            title="Live Institutional Web Search Unavailable"
-            message={
-              webResults.error ||
-              'Authoritative web search requires TAVILY_API_KEY or GOOGLE_SEARCH_API_KEY + GOOGLE_CSE_ID configured on the server.'
-            }
-          />
+          <div className="rounded-2xl border border-sky-200 bg-sky-50 p-4 dark:border-sky-900 dark:bg-sky-950/30">
+            <p className="text-sm font-semibold text-sky-950 dark:text-sky-100">Live search is not available right now.</p>
+            <p className="mt-1 text-xs text-sky-800 dark:text-sky-200">The government services directory above is still available. Open an official source directly for the latest details.</p>
+          </div>
         )}
 
         {!webLoading && webResults?.available && (
