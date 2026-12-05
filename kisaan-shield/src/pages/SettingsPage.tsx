@@ -77,7 +77,7 @@ export function SettingsPage() {
         </div>
       </section>
 
-      {/* Account & Exhibition Demo Controls */}
+      {/* Account & Preview Controls */}
       <section className="ks-card space-y-4 p-6">
         <div className="flex items-center gap-2">
           <User className="h-5 w-5 text-brand-700 dark:text-brand-400" />
@@ -100,7 +100,7 @@ export function SettingsPage() {
             <div>
               <p className="font-bold text-slate-900 dark:text-white">{user.full_name}</p>
               <p className="text-xs text-slate-500">
-                {user.district}, {user.state} {isDemoSession ? '• Demo Farmer Session' : ''}
+                {user.district}, {user.state} {isDemoSession ? '• Preview Farmer Session' : ''}
               </p>
             </div>
             <div className="flex gap-2">
@@ -119,7 +119,7 @@ export function SettingsPage() {
             </Link>
             <button type="button" onClick={enterDemoUser} className="ks-btn-secondary text-sm">
               <ShieldCheck className="h-4 w-4 text-brand-700 dark:text-brand-400" />
-              <span>Try Exhibition Demo Farmer Account</span>
+              <span>Try Preview Farmer Account</span>
             </button>
           </div>
         )}
