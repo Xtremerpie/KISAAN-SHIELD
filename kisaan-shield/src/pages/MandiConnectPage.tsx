@@ -22,7 +22,6 @@ import {
 import {
   DataLoading,
   DataSourceLabel,
-  DataUnavailable,
   LastUpdated,
 } from '../components/DataStatus';
 import { DemoBadge } from '../components/DemoBadge';
@@ -1227,23 +1226,21 @@ export function MandiConnectPage() {
             {mandiLoading && <DataLoading message="Checking official AGMARKNET mandi prices..." />}
 
             {!mandiLoading && mandiPrices && !mandiPrices.available && (
-              <div className="space-y-3">
-                <DataUnavailable
-                  title="Live AGMARKNET Price Feed Unavailable"
-                  message={
-                    mandiPrices.error ||
-                    'Official AGMARKNET prices require DATA_GOV_IN_API_KEY configured on the server.'
-                  }
-                  onRetry={loadMandiPrices}
-                />
-                <div className="flex flex-wrap gap-3 text-xs">
+              <div className="rounded-2xl border border-sky-200 bg-sky-50 p-4 dark:border-sky-900 dark:bg-sky-950/30">
+                <p className="text-sm font-semibold text-sky-950 dark:text-sky-100">
+                  Live prices are not available for this search right now.
+                </p>
+                <p className="mt-1 text-xs text-sky-800 dark:text-sky-200">
+                  No market rate has been estimated or substituted. You can check the latest published figures on an official market portal.
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
                   <a
                     href="https://agmarknet.gov.in/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="ks-btn-secondary py-2 text-xs"
                   >
-                    Open Official AGMARKNET Portal ↗
+                    AGMARKNET Portal ↗
                   </a>
                   <a
                     href="https://www.enam.gov.in/web/"
@@ -1251,8 +1248,11 @@ export function MandiConnectPage() {
                     rel="noopener noreferrer"
                     className="ks-btn-secondary py-2 text-xs"
                   >
-                    Open e-NAM Live Prices ↗
+                    e-NAM Portal ↗
                   </a>
+                  <button type="button" onClick={loadMandiPrices} className="ks-btn-secondary py-2 text-xs">
+                    Try again
+                  </button>
                 </div>
               </div>
             )}
