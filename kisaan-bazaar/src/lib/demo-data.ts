@@ -191,7 +191,7 @@ export const DEV_SAMPLE_PRODUCTS: ProductListing[] = [
 
 
 // Curated illustrative catalogue used only when preview mode is explicitly enabled.
-const SHOWCASE_PRODUCTS: ProductListing[] = [
+export const SHOWCASE_PRODUCTS: ProductListing[] = [
   {
     ...DEV_SAMPLE_PRODUCTS[0],
     id: '10000000-0000-4000-8000-000000000001',
