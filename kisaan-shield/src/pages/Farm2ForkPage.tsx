@@ -11,7 +11,7 @@ import {
   Store,
   Users,
 } from 'lucide-react';
-import { DataSourceLabel, DataUnavailable, LastUpdated } from '../components/DataStatus';
+import { DataSourceLabel, LastUpdated } from '../components/DataStatus';
 import { useLanguage } from '../contexts/LanguageContext';
 import { fetchPublicBazaarListings, type BazaarFeedResult } from '../services/bazaar.service';
 
@@ -209,13 +209,15 @@ export function Farm2ForkPage() {
             ))}
           </div>
         ) : (
-          <DataUnavailable
-            title="Public Marketplace Preview Unavailable"
-            message={
-              feed?.error ||
-              'No live published listings are currently reachable from the shared database. Visit KISAAN BAZAAR directly to browse or list crops.'
-            }
-          />
+          <div className="rounded-2xl border border-sky-200 bg-sky-50 p-5 dark:border-sky-900 dark:bg-sky-950/30">
+            <p className="font-semibold text-sky-950 dark:text-sky-100">Marketplace listings are not available in this panel right now.</p>
+            <p className="mt-1 text-sm text-sky-800 dark:text-sky-200">Open KISAAN BAZAAR to browse the product catalogue and farmer listings.</p>
+            {bazaarUrl && (
+              <a href={bazaarUrl} target="_blank" rel="noopener noreferrer" className="ks-btn-primary mt-3 inline-flex py-2 text-xs">
+                Open KISAAN BAZAAR <ArrowRight className="h-3.5 w-3.5" />
+              </a>
+            )}
+          </div>
         )}
       </section>
     </div>
