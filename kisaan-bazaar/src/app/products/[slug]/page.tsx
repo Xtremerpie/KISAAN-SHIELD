@@ -182,7 +182,7 @@ export default function ProductDetailPage() {
               </span>
               {product.is_demo && (
                 <span className="rounded-full bg-amber-100 px-3 py-0.5 text-xs font-bold text-amber-900">
-                  Development Sample Listing
+                  Illustrative listing
                 </span>
               )}
             </div>
