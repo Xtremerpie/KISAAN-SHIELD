@@ -156,7 +156,7 @@ export function Farm2ForkPage() {
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">
             Public Listings from KISAAN BAZAAR
           </h2>
-          {feed && (
+          {feed?.status === 'LIVE' && (
             <div className="flex flex-wrap items-center gap-2">
               <DataSourceLabel
                 source="KISAAN BAZAAR Public Catalog"
