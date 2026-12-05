@@ -261,21 +261,27 @@ export default function ProductDetailPage() {
                 <Heart className={`h-4 w-4 ${isFav ? 'fill-red-500 text-red-500' : ''}`} />
                 <span>{isFav ? 'Saved in Favourites' : 'Save Favourite'}</span>
               </button>
-              <button
-                type="button"
-                onClick={() => setContactOpen(!contactOpen)}
-                className="kb-btn-secondary flex-1 py-2 text-xs"
-              >
-                <MessageSquare className="h-4 w-4" />
-                <span>Contact Seller</span>
-              </button>
+              {!product.is_demo ? (
+                <button
+                  type="button"
+                  onClick={() => setContactOpen(!contactOpen)}
+                  className="kb-btn-secondary flex-1 py-2 text-xs"
+                >
+                  <MessageSquare className="h-4 w-4" />
+                  <span>Contact Seller</span>
+                </button>
+              ) : (
+                <p className="flex-1 self-center text-center text-xs text-slate-500">
+                  Seller contact is available on active farmer listings.
+                </p>
+              )}
             </div>
           </div>
 
           {contactOpen && (
             <form onSubmit={handleSendInquiry} className="kb-card space-y-3 p-4">
               <p className="text-xs font-bold text-slate-700">
-                Message {product.seller.farmer_business_name} (private contact numbers are protected)
+                Message {product.is_demo ? 'seller' : product.seller.farmer_business_name} (private contact numbers are protected)
               </p>
               <textarea
                 rows={2}
@@ -292,7 +298,7 @@ export default function ProductDetailPage() {
           {/* Seller Card */}
           <div className="kb-card space-y-2 p-5">
             <div className="flex items-center justify-between gap-2">
-              <h2 className="font-bold text-slate-900">{product.seller.farmer_business_name}</h2>
+              <h2 className="font-bold text-slate-900">{product.is_demo ? 'Example seller profile' : product.seller.farmer_business_name}</h2>
               {product.seller.verification_status === 'verified' ? (
                 <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
                   <CheckCircle2 className="h-3.5 w-3.5" /> Verified Seller
