@@ -3,7 +3,7 @@
 > **Your simple agricultural companion.**
 > Connecting Farmers. Empowering Agriculture.
 
-An exhibition-ready, farmer-friendly multilingual agricultural utility platform built with React, TypeScript, Vite, Tailwind CSS, Supabase, Google Gemini RAG AI, Open-Meteo live weather, AGMARKNET (`data.gov.in`) market prices, and Progressive Web App (PWA) support.
+A farmer-friendly multilingual agricultural utility platform built with React, TypeScript, Vite, Tailwind CSS, Supabase, Google Gemini RAG AI, Open-Meteo live weather, AGMARKNET (`data.gov.in`) market prices, and Progressive Web App (PWA) support.
 
 ---
 
@@ -14,9 +14,9 @@ An exhibition-ready, farmer-friendly multilingual agricultural utility platform 
 3. **Mandi Connect** — Four clean tabs (`Community`, `Chat`, `My Crops`, `Crop Trends`), bounded scrollable real-time chat with scroll-to-latest control, 30-day crop survey with regional Bigha conversion, and live AGMARKNET mandi price lookup.
 4. **Crop Knowledge** — Simple crop search/season/state browsing, 5-part readable crop sheets, voice read-aloud, and expandable visual analytics charts (Water, NPK, MSP, Season Calendar, Crop Comparison).
 5. **Farm2Fork** — Simple `Buy Crops` / `Sell Crops` entry screen with buyer cart, farmer listing desk, and clearly labelled Demonstration Orders (no real payments).
-6. **Field Monitor** — Live Open-Meteo local weather & 5-day forecast + clearly labelled hardware sensor telemetry demonstration (`Demo Mode — No hardware connected`) for ESP32/Arduino integration.
+6. **Field Monitor** — Live Open-Meteo local weather & 5-day forecast + clearly labelled hardware sensor preview data (clearly separated from live readings) for ESP32/Arduino integration.
 7. **Government Services & Authoritative Search** — Verified `.gov.in` portals (`PM-KISAN`, `e-NAM`, `PMFBY`, `Soil Health Card`, `mKisan`, `AGMARKNET`, `SMAM`) + institutional search (`ICAR`, `KVK`, `IMD`).
-8. **Settings** — Language selection (`ਪੰਜਾਬੀ`, `हिन्दी`, `English`), Light/Dark/System theme, and Exhibition Demo controls.
+8. **Settings** — Language selection (`ਪੰਜਾਬੀ`, `हिन्दी`, `English`), Light/Dark/System theme, and preview access controls.
 
 ---
 
