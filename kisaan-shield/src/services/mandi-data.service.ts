@@ -52,25 +52,24 @@ export async function fetchLiveMandiPrices(filters: {
         records: MandiPriceRecord[];
       };
       return {
-        available: data.available !== false && data.records.length > 0,
+        available: data.available !== false && Array.isArray(data.records) && data.records.length > 0,
         source: data.source,
         sourceUrl: data.sourceUrl,
         lastUpdated: data.lastUpdated,
         cacheStatus: data.cacheStatus,
         disclaimer: data.disclaimer,
-        records: data.records,
+        records: Array.isArray(data.records) ? data.records : [],
       };
     }
 
     if (contentType.includes('application/json')) {
-      const err = (await res.json()) as { error?: string };
       return {
         available: false,
         source: 'AGMARKNET / data.gov.in',
         sourceUrl: 'https://agmarknet.gov.in/',
         lastUpdated: new Date().toISOString(),
         cacheStatus: 'unavailable',
-        disclaimer: 'Live mandi prices require DATA_GOV_IN_API_KEY configured on the server.',
+        disclaimer: 'Live market prices are temporarily unavailable. Check the official market portals for the latest reported rates.',
         records: [],
       };
     }
