@@ -227,6 +227,25 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
     return res.status(400).json({ error: 'Please enter a valid question (1–1000 characters).' });
   }
 
+  // Resolve platform-link requests deterministically so QR/website navigation
+  // still works even when the external AI provider is unavailable.
+  const linkIntent = /\\b(qr|qr code|exhibition|website|web link|site link|project link|open the site)\\b|क्यूआर|वेबसाइट|प्रदर्शनी|ਵੈੱਬਸਾਈਟ|ਕਿਊਆਰ|ਪ੍ਰਦਰਸ਼ਨੀ/i.test(question);
+  if (linkIntent) {
+    const reply =
+      language === 'pa'
+        ? 'ਕਿਸਾਨ ਸ਼ੀਲਡ ਦਾ QR ਅਤੇ ਪ੍ਰਦਰਸ਼ਨੀ ਪੇਜ ਇੱਥੇ ਖੋਲ੍ਹੋ: https://kisaan-shield.vercel.app/exhibition\\nਮੁੱਖ ਵੈੱਬਸਾਈਟ: https://kisaan-shield.vercel.app/'
+        : language === 'hi'
+          ? 'KISAAN SHIELD का QR और प्रदर्शनी पेज यहाँ खोलें: https://kisaan-shield.vercel.app/exhibition\\nमुख्य वेबसाइट: https://kisaan-shield.vercel.app/'
+          : 'Open the KISAAN SHIELD Exhibition QR page here: https://kisaan-shield.vercel.app/exhibition\\nMain website: https://kisaan-shield.vercel.app/';
+    return res.status(200).json({
+      reply,
+      model: 'KISAAN SHIELD link assistant',
+      source: 'built-in',
+      citations: [],
+      retrievedLive: false,
+    });
+  }
+
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     return res.status(503).json({
