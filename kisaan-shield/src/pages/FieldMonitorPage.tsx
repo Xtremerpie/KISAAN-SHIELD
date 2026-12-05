@@ -330,7 +330,7 @@ export function FieldMonitorPage() {
               onClick={() => setDataMode('demo')}
               className={`rounded-xl px-3.5 py-2 text-xs font-bold ${dataMode === 'demo' ? 'bg-amber-600 text-white' : 'ks-btn-secondary py-2 text-xs'}`}
             >
-              Demo Mode
+              Sample Readings
             </button>
             <button
               type="button"
@@ -528,10 +528,10 @@ export function FieldMonitorPage() {
             </div>
           </>
         ) : (
-          <DataUnavailable
-            title="No Real Hardware Readings Received Yet"
-            message="Connect your ESP8266/ESP32 device to Wi-Fi and send a POST reading to /api/sensor-ingest to see live sensor graphs."
-          />
+          <div className="rounded-2xl border border-sky-200 bg-sky-50 p-4 dark:border-sky-900 dark:bg-sky-950/30">
+            <p className="text-sm font-semibold text-sky-950 dark:text-sky-100">No live sensor readings yet.</p>
+            <p className="mt-1 text-xs text-sky-800 dark:text-sky-200">Register a supported ESP8266 or ESP32 device and connect it to the sensor data endpoint to display measured readings here.</p>
+          </div>
         )}
 
         {/* SECTION C: 6-DAY AI FIELD ANALYSIS */}
