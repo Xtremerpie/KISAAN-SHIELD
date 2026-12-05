@@ -118,10 +118,10 @@ export async function runFieldSixDayAnalysis(payload: {
   return {
     mode: 'local-summary',
     analysis: [
-      `Field Condition Summary (${payload.isDemoMode ? 'DEMO TELEMETRY' : 'REAL SENSOR DATA'}): Over ${payload.periodDays} days (${payload.readings.length} readings) for ${payload.fieldName} (${payload.crop}), soil moisture averaged ${avg(moistArr)}% (range ${Math.min(...moistArr)}%–${Math.max(...moistArr)}%).`,
+      `Field Condition Summary (${payload.isDemoMode ? 'SAMPLE SENSOR READINGS' : 'REAL SENSOR DATA'}): Over ${payload.periodDays} days (${payload.readings.length} readings) for ${payload.fieldName} (${payload.crop}), soil moisture averaged ${avg(moistArr)}% (range ${Math.min(...moistArr)}%–${Math.max(...moistArr)}%).`,
       `Irrigation Observations: Soil moisture percentage alone does not guarantee irrigation needs — verify soil type, root depth, and weather forecast.`,
       `Environmental Summary: Temperature averaged ${avg(tempArr)}°C and humidity averaged ${avg(humArr)}%.`,
-      `Suggested Next Steps: Deploy on Vercel with GEMINI_API_KEY for full AI interpretation.`,
+      `Suggested Next Steps: AI-assisted interpretation is temporarily unavailable; this summary is calculated from the readings shown.`,
     ].join('\n\n'),
   };
 }
