@@ -87,7 +87,7 @@ function ExploreInner() {
         <div>
           <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">Explore Agricultural Products</h1>
           <p className="text-sm text-slate-600">
-            {total} listing(s) found {isDemoData ? '(Development Sample Mode)' : ''}
+            {total} listing(s) found {isDemoData ? '(Illustrative catalogue)' : ''}
           </p>
         </div>
         <button type="button" onClick={clearFilters} className="kb-btn-secondary py-2 text-xs">
