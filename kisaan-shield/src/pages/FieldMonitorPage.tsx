@@ -62,11 +62,10 @@ export function FieldMonitorPage() {
               Field Monitoring
             </h1>
             <p className="mt-3 max-w-xl text-sm leading-6 text-emerald-50/85 sm:text-base">
-              Weather intelligence, field sensor readings and crop-focused insights — together in one simple workspace.
+              Live local weather conditions and a five-day forecast for your selected district.
             </p>
             <div className="mt-5 flex flex-wrap items-center gap-2 text-xs font-medium text-emerald-100/90">
               <span className="rounded-full bg-white/10 px-3 py-1.5">Live weather</span>
-              <span className="rounded-full bg-white/10 px-3 py-1.5">ESP32 / ESP8266</span>
               <span className="rounded-full bg-white/10 px-3 py-1.5">Kisaan AI insights</span>
             </div>
           </div>
@@ -160,7 +159,7 @@ export function FieldMonitorPage() {
           {!weatherLoading && weatherError && (
             <div className="rounded-2xl border border-sky-200 bg-sky-50 p-4 text-sm text-sky-900 dark:border-sky-900 dark:bg-sky-950/30 dark:text-sky-100">
               <p className="font-semibold">Weather updates are temporarily unavailable.</p>
-              <p className="mt-1 text-xs">Please try again in a moment. Sensor monitoring and the rest of the platform remain available.</p>
+              <p className="mt-1 text-xs">Please try again in a moment. The rest of the platform remains available.</p>
               <button type="button" onClick={() => loadWeather(weatherCity, weatherState)} className="ks-btn-secondary mt-3 py-2 text-xs">Try again</button>
             </div>
           )}
